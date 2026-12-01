@@ -36,4 +36,9 @@ export default defineConfig({
       },
     },
   },
+  // Simulate a host: HTML revalidates every time (hashed assets get finer
+  // headers from serve.js — vite preview applies one header set to all files)
+  preview: {
+    headers: { 'Cache-Control': 'no-cache' },
+  },
 })
