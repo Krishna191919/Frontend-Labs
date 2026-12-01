@@ -33,7 +33,13 @@ export default function Users() {
     )
   }
 
-  if (isPending) return <p role="status">Loading users…</p>
+  // Reserve the grid's height so the list appearing causes no layout shift
+  if (isPending)
+    return (
+      <p role="status" className="min-h-64 text-muted">
+        Loading users…
+      </p>
+    )
 
   if (isError)
     return (
